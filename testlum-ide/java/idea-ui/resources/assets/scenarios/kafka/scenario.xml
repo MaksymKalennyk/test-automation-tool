@@ -1,0 +1,22 @@
+<scenario xmlns="http://www.knubisoft.com/testlum/testing/model/scenario"
+          xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+          xsi:schemaLocation="http://www.knubisoft.com/testlum/testing/model/scenario scenario.xsd">
+
+    <overview>
+        <description>Kafka test</description>
+        <name>Kafka</name>
+    </overview>
+
+    <settings>
+        <tags>kafka</tags>
+    </settings>
+
+    <kafka alias="DEFAULT"
+           comment="Simple Send check">
+
+        <send topic="health-check">
+          <file>body_2.json</file>
+        </send>
+
+    </kafka>
+</scenario>

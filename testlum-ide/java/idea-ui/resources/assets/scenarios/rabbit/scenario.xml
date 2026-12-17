@@ -1,0 +1,23 @@
+<scenario xmlns="http://www.knubisoft.com/testlum/testing/model/scenario"
+          xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+          xsi:schemaLocation="http://www.knubisoft.com/testlum/testing/model/scenario scenario.xsd">
+
+    <overview>
+        <description>Rabbit test</description>
+        <name>Rabbit</name>
+    </overview>
+
+    <settings>
+        <tags>rabbit</tags>
+    </settings>
+
+
+    <rabbit alias="DEFAULT"
+            comment="Check RabbitMQ connection: Send">
+
+        <send routingKey="amq.rabbitmq.reply-to">
+            <file>body_2.json</file>
+        </send>
+
+    </rabbit>
+</scenario>

@@ -1,0 +1,23 @@
+<uiConfig xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+          xmlns="http://www.knubisoft.com/testlum/testing/model/global-config"
+          xsi:schemaLocation="http://www.knubisoft.com/testlum/testing/model/global-config global-config.xsd">
+
+    <web enabled="true">
+        <baseUrl></baseUrl>
+        <browserSettings>
+            <takeScreenshots enabled="false"/>
+            <elementAutowait seconds=""/>
+            <browsers>
+                <chrome alias="" enabled="true" maximizedBrowserWindow="true" headlessMode="false">
+                    <browserType>
+                        <localBrowser/>
+                    </browserType>
+                    <chromeOptionsArguments>
+                        <argument>--remote-allow-origins=*</argument>
+                    </chromeOptionsArguments>
+                </chrome>
+            </browsers>
+        </browserSettings>
+    </web>
+
+</uiConfig>

@@ -1,0 +1,52 @@
+<globalTestConfiguration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+                         xmlns="http://www.knubisoft.com/testlum/testing/model/global-config"
+                         xsi:schemaLocation="http://www.knubisoft.com/testlum/testing/model/global-config global-config.xsd">
+
+    <parallelExecution>false</parallelExecution>
+    <stopScenarioOnFailure>false</stopScenarioOnFailure>
+    <stopIfInvalidScenario>false</stopIfInvalidScenario>
+    <delayBetweenScenarioRuns seconds="1" enabled="true"/>
+
+    <runScenariosByTag enabled="true">
+        <tag name="web" enabled="true"/>
+        <tag name="mobileBrowser" enabled="true"/>
+        <tag name="native" enabled="true"/>
+        <tag name="ai" enabled="true"/>
+        <tag name="http" enabled="true"/>
+        <tag name="websocket" enabled="true"/>
+        <tag name="graphql" enabled="true"/>
+        <tag name="postgres" enabled="true"/>
+        <tag name="mysql" enabled="true"/>
+        <tag name="mongo" enabled="true"/>
+        <tag name="dynamo" enabled="true"/>
+        <tag name="clickhouse" enabled="true"/>
+        <tag name="oracle" enabled="true"/>
+        <tag name="redis" enabled="true"/>
+        <tag name="sqlDatabase" enabled="true"/>
+        <tag name="sendgrid" enabled="true"/>
+        <tag name="ses" enabled="true"/>
+        <tag name="smtp" enabled="true"/>
+        <tag name="twilio" enabled="true"/>
+        <tag name="kafka" enabled="true"/>
+        <tag name="rabbit" enabled="true"/>
+        <tag name="sqs" enabled="true"/>
+        <tag name="lambda" enabled="true"/>
+        <tag name="s3" enabled="true"/>
+        <tag name="elasticsearch" enabled="true"/>
+    </runScenariosByTag>
+
+    <report>
+        <extentReports projectName="testlum">
+            <htmlReportGenerator enabled="true"/>
+            <klovServerReportGenerator enabled="false">
+                <mongoDB host="localhost" port="27017"/>
+                <klovServer url="http://localhost:80"/>
+            </klovServerReportGenerator>
+        </extentReports>
+    </report>
+
+    <environments>
+        <env folder="env_0" enabled="true"/>
+    </environments>
+
+</globalTestConfiguration>

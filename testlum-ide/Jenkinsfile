@@ -1,0 +1,104 @@
+def containersRemove() {
+  sh """
+        docker ps -a
+        docker ps -aq | xargs -r docker stop
+        docker ps -aq | xargs -r docker rm
+    """
+}
+
+def setJavaVersion() {
+  env.JAVA_HOME = javaHome
+  sh "export JAVA_HOME=\"${javaHome}\" && \
+        export PATH='$JAVA_HOME/bin:$PATH' && \
+        java --version"
+}
+
+pipeline {
+  agent any
+  options {
+    ansiColor('gnome-terminal')
+  }
+  parameters {
+    gitParameter(branchFilter: 'origin/(.*)',
+                 defaultValue: 'dev',
+                 name: 'branch',
+                 type: 'PT_BRANCH',
+                 selectedValue: 'DEFAULT')
+    choice(name: 'targetOs',
+           choices: ['linux', 'windows'],
+           description: 'Target operating system to build executable file')
+    string(name: 'ideVersion',
+           defaultValue: '1.0.0',
+           description: 'Target Testlum IDE version')
+  }
+
+  environment {
+    credentialsId = 'aws_testlum'
+    gitCredentialsId = 'jenkins_ci_demo_id_rsa'
+    region = 'eu-north-1'
+    appBucketUrl = "ssh://git@bitbucket.knubisoft.com:7999/cott/testlum-ide.git"
+    tag = "IDE" // docker tag
+    javaHome = "/usr/lib/jvm/jdk-17.0.11"
+  }
+
+  stages {
+    stage('Set Parameters') {
+      steps {
+        script {
+          if (env.targetOs == 'windows') {
+            env.fileExtension = "exe"
+          }
+          if (env.targetOs == 'linux') {
+            env.fileExtension = "tar.gz"
+          }
+          echo("fileExtension=${fileExtension}")
+        }
+      }
+    }
+    stage('Checkout CI') {
+      steps {
+        git branch: "${params.branch}", credentialsId: "${gitCredentialsId}", url: "${appBucketUrl}"
+      }
+    }
+    stage('Check java version') {
+      steps {
+        sh "java --version"
+      }
+    }
+    stage('Build Image') {
+      steps {
+        sh "ls -lat"
+        script {
+          withCredentials([[$class           : 'AmazonWebServicesCredentialsBinding',
+                            credentialsId    : "$credentialsId",
+                            accessKeyVariable: 'AWS_ACCESS_KEY_ID',
+                            secretKeyVariable: 'AWS_SECRET_ACCESS_KEY']]) {
+            setJavaVersion()
+            sh "sh installers.cmd -Dintellij.build.target.os=${targetOs} || true"
+            dockerImage = docker.build("testlum-ide:${tag}", "--build-arg OS_VERSION=${targetOs} --build-arg FILE_EXTENSION=${fileExtension} --build-arg IDE_VERSION=${ideVersion} -f Dockerfile-installers .")
+            dockerImage.run(['--name testlum-ide -e AWS_ACCESS_KEY_ID=${AWS_ACCESS_KEY_ID} -e AWS_SECRET_ACCESS_KEY=${AWS_SECRET_ACCESS_KEY} -e AWS_DEFAULT_REGION=${region} -e FILE_EXTENSION=${fileExtension} -e IDE_VERSION=${ideVersion}'])
+            sleep 120
+          }
+        }
+      }
+    }
+  }
+  post {
+    always {
+      script {
+        containersRemove()
+        cleanWs()
+      }
+    }
+    success {
+      script {
+        sh "ls -lat"
+      }
+    }
+    failure {
+      script {
+        sh "ls -lat"
+      }
+    }
+  }
+}

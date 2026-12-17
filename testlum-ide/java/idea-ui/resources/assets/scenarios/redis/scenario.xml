@@ -1,0 +1,22 @@
+<scenario xmlns="http://www.knubisoft.com/testlum/testing/model/scenario"
+          xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+          xsi:schemaLocation="http://www.knubisoft.com/testlum/testing/model/scenario scenario.xsd">
+
+    <overview>
+        <description>Redis test</description>
+        <name>Redis</name>
+    </overview>
+
+    <settings>
+        <tags>redis</tags>
+    </settings>
+
+    <redis alias="DEFAULT"
+           comment="Check database connection"
+           file="expected_1.json">
+        <query>
+            <command>ECHO</command>
+            <arg>1</arg>
+        </query>
+    </redis>
+</scenario>

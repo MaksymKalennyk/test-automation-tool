@@ -1,0 +1,19 @@
+<scenario xmlns="http://www.knubisoft.com/testlum/testing/model/scenario"
+          xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+          xsi:schemaLocation="http://www.knubisoft.com/testlum/testing/model/scenario scenario.xsd">
+
+    <overview>
+        <description>Oracle test</description>
+        <name>Oracle</name>
+    </overview>
+
+    <settings>
+        <tags>oracle</tags>
+    </settings>
+    
+    <oracle alias="DEFAULT"
+            comment="Check database connection"
+            file="expected_1.json">
+        <query>SELECT 1 FROM DUAL</query>
+    </oracle>
+</scenario>

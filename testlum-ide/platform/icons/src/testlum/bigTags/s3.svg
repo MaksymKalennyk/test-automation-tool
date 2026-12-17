@@ -1,0 +1,16 @@
+<!-- Copyright 2000-2025 JetBrains s.r.o. and contributors. Use of this source code is governed by the Apache 2.0 license. -->
+<svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path fill-rule="evenodd" clip-rule="evenodd" d="M19.9688 4.89062L16.0781 12.2969L19.9688 19.7031L21.5625 18.8125V5.78125L19.9688 4.89062Z" fill="#E25444"/>
+<path fill-rule="evenodd" clip-rule="evenodd" d="M19.9688 4.89062L12.1875 5.78125L8.22656 12.2969L12.1875 18.8125L19.9688 19.7031V4.89062Z" fill="#7B1D13"/>
+<path fill-rule="evenodd" clip-rule="evenodd" d="M4.26562 4.89062L3 5.45312V19.1406L4.26562 19.7031L12.1875 12.2969L4.26562 4.89062Z" fill="#58150D"/>
+<path fill-rule="evenodd" clip-rule="evenodd" d="M4.24854 4.875L12.1979 7.08333V17.7083L4.24854 19.7083V4.875Z" fill="#E25444"/>
+<path fill-rule="evenodd" clip-rule="evenodd" d="M12.2022 8.25003L8.82678 7.70834L12.2022 3.875L15.5692 7.70834L12.2022 8.25003Z" fill="#58150D"/>
+<path fill-rule="evenodd" clip-rule="evenodd" d="M15.5692 7.70834L12.198 8.25833L8.82678 7.70834V3.875" fill="#58150D"/>
+<path fill-rule="evenodd" clip-rule="evenodd" d="M12.2022 16.2917L8.82678 16.9168L12.2022 20.2084L15.5692 16.9168L12.2022 16.2917Z" fill="#58150D"/>
+<path fill-rule="evenodd" clip-rule="evenodd" d="M12.1875 1L8.8125 2.78125V7.70312L12.198 6.75002L12.1875 1Z" fill="#7B1D13"/>
+<path fill-rule="evenodd" clip-rule="evenodd" d="M12.198 9.45825L8.82678 9.82495V14.7392L12.198 15.1249V9.45825Z" fill="#7B1D13"/>
+<path fill-rule="evenodd" clip-rule="evenodd" d="M12.198 17.7501L8.82678 16.9048V21.7359L12.198 23.5001V17.7501Z" fill="#7B1D13"/>
+<path fill-rule="evenodd" clip-rule="evenodd" d="M15.5692 16.9048L12.198 17.7503V23.5001L15.5692 21.7359V16.9048Z" fill="#E25444"/>
+<path fill-rule="evenodd" clip-rule="evenodd" d="M12.198 9.45825L15.5692 9.82495V14.7392L12.198 15.1249V9.45825Z" fill="#E25444"/>
+<path fill-rule="evenodd" clip-rule="evenodd" d="M12.1875 1L15.5625 2.78125V7.70312L12.1875 6.76562V1Z" fill="#E25444"/>
+</svg>

@@ -1,0 +1,17 @@
+<scenario xmlns="http://www.knubisoft.com/testlum/testing/model/scenario"
+          xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+          xsi:schemaLocation="http://www.knubisoft.com/testlum/testing/model/scenario scenario.xsd">
+
+    <overview>
+        <description>Mobile browser test</description>
+        <name>Mobile browser</name>
+    </overview>
+
+    <settings>
+        <tags>mobileBrowser</tags>
+    </settings>
+
+    <mobilebrowser comment="Starting Mobile browser">
+        <wait comment="Wait for 1 second" time="1"/>
+    </mobilebrowser>
+</scenario>

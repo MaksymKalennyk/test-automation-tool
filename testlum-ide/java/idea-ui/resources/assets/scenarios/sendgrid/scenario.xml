@@ -1,0 +1,21 @@
+<scenario xmlns="http://www.knubisoft.com/testlum/testing/model/scenario"
+          xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+          xsi:schemaLocation="http://www.knubisoft.com/testlum/testing/model/scenario scenario.xsd">
+
+    <overview>
+        <description>Sendgrid test</description>
+        <name>Sendgrid</name>
+    </overview>
+
+    <settings>
+        <tags>sendgrid</tags>
+    </settings>
+
+
+    <sendgrid alias="DEFAULT"
+              comment="Check connection via Enforced TLS settings">
+        <get endpoint="/user/settings/enforced_tls">
+            <response code="200" file="expected_1.json"/>
+        </get>
+    </sendgrid>
+</scenario>

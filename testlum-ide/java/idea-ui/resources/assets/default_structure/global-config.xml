@@ -1,0 +1,24 @@
+<globalTestConfiguration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+                         xmlns="http://www.knubisoft.com/testlum/testing/model/global-config"
+                         xsi:schemaLocation="http://www.knubisoft.com/testlum/testing/model/global-config global-config.xsd">
+
+  <parallelExecution>false</parallelExecution>
+  <stopScenarioOnFailure>false</stopScenarioOnFailure>
+  <stopIfInvalidScenario>false</stopIfInvalidScenario>
+  <delayBetweenScenarioRuns seconds="1" enabled="true"/>
+
+  <runScenariosByTag enabled="true">
+    <tag name="" enabled="true"/>
+  </runScenariosByTag>
+
+  <report>
+    <extentReports projectName="">
+      <htmlReportGenerator enabled=""/>
+    </extentReports>
+  </report>
+
+  <environments>
+    <env folder="" enabled="true"/>
+  </environments>
+
+</globalTestConfiguration>

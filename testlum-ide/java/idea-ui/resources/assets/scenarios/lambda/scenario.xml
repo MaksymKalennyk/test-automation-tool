@@ -1,0 +1,26 @@
+<scenario xmlns="http://www.knubisoft.com/testlum/testing/model/scenario"
+          xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+          xsi:schemaLocation="http://www.knubisoft.com/testlum/testing/model/scenario scenario.xsd">
+
+    <overview>
+        <description>Lambda test</description>
+        <name>Lambda</name>
+    </overview>
+
+    <settings>
+        <tags>lambda</tags>
+    </settings>
+    
+    <lambda alias="LAMBDA"
+            comment="Invoke python function"
+            functionName="hello-world-python">
+        <body>
+            <from file="body_1.json"/>
+        </body>
+        <response code="200"
+                  file="expected_2.json"
+                  mode="strict">
+            <header data="$LATEST" name="X-Amz-Executed-Version"/>
+        </response>
+    </lambda>
+</scenario>

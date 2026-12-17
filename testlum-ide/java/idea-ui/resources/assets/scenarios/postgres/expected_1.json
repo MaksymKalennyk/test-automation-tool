@@ -1,0 +1,6 @@
+[ {
+  "query" : "SELECT 1",
+  "content" : [ {
+    "?column?" : 1
+  } ]
+} ]

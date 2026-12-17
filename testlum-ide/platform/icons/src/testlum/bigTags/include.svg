@@ -1,0 +1,5 @@
+<!-- Copyright 2000-2025 JetBrains s.r.o. and contributors. Use of this source code is governed by the Apache 2.0 license. -->
+<svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M15.6667 15.6667H2.83334C1.82081 15.6667 1 14.8459 1 13.8333V2.83334C1 1.82081 1.82081 1 2.83333 1H13.8333C14.8459 1 15.6667 1.82081 15.6667 2.83333V6.04167M15.6667 15.6667L12.4583 18.875M15.6667 15.6667L12.4583 12.4583" stroke="#fd8300" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M8.3335 15.6668V10.1668C8.3335 9.15431 9.15431 8.3335 10.1668 8.3335H21.1668C22.1794 8.3335 23.0002 9.15431 23.0002 10.1668V21.1668C23.0002 22.1794 22.1794 23.0002 21.1668 23.0002H10.1668C9.15431 23.0002 8.3335 22.1794 8.3335 21.1668V17.9585" stroke="#fd8300" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

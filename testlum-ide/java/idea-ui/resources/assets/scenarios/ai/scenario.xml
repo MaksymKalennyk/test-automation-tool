@@ -1,0 +1,18 @@
+<scenario xmlns="http://www.knubisoft.com/testlum/testing/model/scenario"
+          xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+          xsi:schemaLocation="http://www.knubisoft.com/testlum/testing/model/scenario scenario.xsd">
+
+    <overview>
+        <description>AI simple test</description>
+        <name>AI</name>
+    </overview>
+
+    <settings>
+        <tags>ai</tags>
+    </settings>
+
+    <ai alias="DEFAULT"
+        comment="Generate unique test email"
+        name="generatedEmail"
+        prompt="Generate one random gmail address."/>
+</scenario>

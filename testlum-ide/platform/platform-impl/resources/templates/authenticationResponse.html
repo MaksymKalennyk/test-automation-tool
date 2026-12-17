@@ -1,0 +1,80 @@
+<!-- Copyright 2000-2026 JetBrains s.r.o. and contributors. Use of this source code is governed by the Apache 2.0 license. -->
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Successfully Signed In</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Lexend', -apple-system, sans-serif;
+      background-color: #F4F5FF;
+      background-image: radial-gradient(circle at 90% 90%, rgba(100, 255, 218, 0.15) 0%, transparent 40%);
+      background-repeat: no-repeat;
+      background-attachment: fixed;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .container {
+      text-align: center;
+      padding: 20px;
+      max-width: 800px;
+      width: 100%%;
+    }
+
+    .icon-wrapper {
+      margin-bottom: 24px;
+      display: inline-block;
+    }
+
+    .icon-svg {
+      width: 155px;
+      height: auto;
+    }
+
+    h1 {
+      font-family: 'Lexend', sans-serif;
+      font-weight: 600;
+      font-size: 56px;
+      line-height: 1.2;
+      letter-spacing: 0.01em;
+      text-align: center;
+      text-transform: capitalize;
+      margin-bottom: 30px;
+      color: #0A0F30;
+    }
+
+    p {
+      font-family: 'Lexend', sans-serif;
+      font-size: 16px;
+      color: #494949;
+      font-weight: 400;
+      line-height: 1.2;
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <div class="icon-wrapper">
+    {{ICON}}
+  </div>
+
+  <h1>{{TITLE}}</h1>
+  <p>{{SUBTITLE}}</p>
+</div>
+
+</body>
+</html>

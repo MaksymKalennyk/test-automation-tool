@@ -1,0 +1,6 @@
+<!-- Copyright 2000-2025 JetBrains s.r.o. and contributors. Use of this source code is governed by the Apache 2.0 license. -->
+<svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+<rect x="14.75" y="13.25" width="8.5" height="8.5" rx="1.25" stroke="#fd8300" stroke-width="1.5"/>
+<rect x="1.75" y="13.25" width="8.5" height="8.5" rx="1.25" stroke="#fd8300" stroke-width="1.5"/>
+<path d="M5.5 10C6 7.33333 8.1 2 12.5 2C16.9 2 18.6667 7.33333 19 10M19 10L21 7M19 10L16 7.5" stroke="#fd8300" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

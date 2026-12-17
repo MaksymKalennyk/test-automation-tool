@@ -1,0 +1,23 @@
+<scenario xmlns="http://www.knubisoft.com/testlum/testing/model/scenario"
+          xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+          xsi:schemaLocation="http://www.knubisoft.com/testlum/testing/model/scenario scenario.xsd">
+
+    <overview>
+        <description>S3 test connection</description>
+        <name>S3</name>
+    </overview>
+
+    <settings>
+        <tags>s3</tags>
+    </settings>
+
+    <s3 alias="DEFAULT"
+        comment="S3 test connection">
+        <bucket comment="Create bucket">
+            <create>bucket-testlum-one</create>
+        </bucket>
+        <bucket comment="Remove bucket">
+            <remove>bucket-testlum-one</remove>
+        </bucket>
+    </s3>
+</scenario>

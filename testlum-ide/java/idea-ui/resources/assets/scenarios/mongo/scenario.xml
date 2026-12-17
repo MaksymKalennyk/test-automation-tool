@@ -1,0 +1,19 @@
+<scenario xmlns="http://www.knubisoft.com/testlum/testing/model/scenario"
+          xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+          xsi:schemaLocation="http://www.knubisoft.com/testlum/testing/model/scenario scenario.xsd">
+
+    <overview>
+        <description>Mongo test</description>
+        <name>Mongo</name>
+    </overview>
+
+    <settings>
+        <tags>mongo</tags>
+    </settings>
+    
+    <mongo alias="DEFAULT"
+           comment="Check database connection"
+           file="expected_1.json">
+        <query>{ "ping": 1 }</query>
+    </mongo>
+</scenario>

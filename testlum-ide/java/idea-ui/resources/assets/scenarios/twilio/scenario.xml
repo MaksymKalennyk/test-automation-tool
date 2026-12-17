@@ -1,0 +1,19 @@
+<scenario xmlns="http://www.knubisoft.com/testlum/testing/model/scenario"
+          xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+          xsi:schemaLocation="http://www.knubisoft.com/testlum/testing/model/scenario scenario.xsd">
+
+    <overview>
+        <description>Twilio test</description>
+        <name>Twilio</name>
+    </overview>
+
+    <settings>
+        <tags>twilio</tags>
+    </settings>
+
+    <twilio alias="DEFAULT"
+            comment="Twilio test connection"
+            destinationPhoneNumber="+380669310211">
+        <message>Testlum</message>
+    </twilio>
+</scenario>

@@ -1,0 +1,20 @@
+<scenario xmlns="http://www.knubisoft.com/testlum/testing/model/scenario"
+          xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+          xsi:schemaLocation="http://www.knubisoft.com/testlum/testing/model/scenario scenario.xsd">
+
+    <overview>
+        <description>Smtp test connection</description>
+        <name>Smtp</name>
+    </overview>
+
+    <settings>
+        <tags>smtp</tags>
+    </settings>
+
+    <smtp alias="DEFAULT"
+          comment="Testing smtp work"
+          recipientEmail="testlum.test.acc@gmail.com">
+        <subject>Test subject</subject>
+        <text>Test text</text>
+    </smtp>
+</scenario>

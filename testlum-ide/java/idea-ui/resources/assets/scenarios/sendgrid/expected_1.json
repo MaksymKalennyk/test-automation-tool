@@ -1,0 +1,5 @@
+{
+  "require_tls": "p(any)",
+  "require_valid_cert": "p(any)",
+  "version": "p(any)"
+}
