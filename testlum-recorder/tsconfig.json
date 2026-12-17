@@ -1,0 +1,38 @@
+{
+  "compilerOptions": {
+    "strictNullChecks": false,
+    "inlineSourceMap": true,
+    "inlineSources": true,
+  },
+  "exclude": ["node_modules", "packages/*/node_modules"],
+  "include": [],
+  "references": [
+    {
+      "path": "./packages/browser-info"
+    },
+    {
+      "path": "./packages/get-driver"
+    },
+    {
+      "path": "./packages/side-api"
+    },
+    {
+      "path": "./packages/side-commons"
+    },
+    {
+      "path": "./packages/side-model"
+    },
+    {
+      "path": "./packages/side-runner"
+    },
+    {
+      "path": "./packages/side-runtime"
+    },
+    {
+      "path": "./packages/side-testkit"
+    },
+    {
+      "path": "./packages/webdriver-testkit"
+    }
+  ]
+}

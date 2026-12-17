@@ -1,0 +1,37 @@
+{
+  "name": "@seleniumhq/webdriver-testkit",
+  "version": "4.0.0-alpha.3",
+  "private": true,
+  "description": "Manage test driver installation",
+  "author": "Tomer <tomer@corevo.io>",
+  "homepage": "http://github.com/SeleniumHQ/selenium-ide",
+  "license": "Apache-2.0",
+  "scripts": {
+    "build": "tsc",
+    "clean": "rm -rf dist tsconfig.tsbuildinfo node_modules",
+    "watch": "tsc --watch",
+    "download-drivers": "node ./scripts/download-drivers.js"
+  },
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "files": [
+    "dist"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/SeleniumHQ/selenium-ide.git"
+  },
+  "bugs": {
+    "url": "https://github.com/SeleniumHQ/selenium-ide/issues"
+  },
+  "devDependencies": {
+    "@types/fs-extra": "^8.0.1",
+    "@types/selenium-webdriver": "^4.1.21",
+    "selenium-webdriver": "^4.15.0"
+  },
+  "dependencies": {
+    "@seleniumhq/browser-info": "^4.0.0-alpha.1",
+    "@seleniumhq/get-driver": "^4.0.0-alpha.1",
+    "fs-extra": "^8.1.0"
+  }
+}

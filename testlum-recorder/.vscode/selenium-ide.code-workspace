@@ -1,0 +1,26 @@
+{
+  "folders": [
+    { "path": "../", "name": "root" },
+    { "path": "../packages/browser-info" },
+    { "path": "../packages/get-driver" },
+    { "path": "../packages/selenium-ide" },
+    { "path": "../packages/side-api" },
+    { "path": "../packages/side-cli" },
+    { "path": "../packages/side-commons" },
+    { "path": "../packages/side-model" },
+    { "path": "../packages/side-runner" },
+    { "path": "../packages/side-runtime" },
+    { "path": "../packages/side-testkit" },
+    { "path": "../packages/webdriver-testkit" }
+  ],
+  "settings": {
+    "files.eol": "\n",
+    "files.exclude": {
+      "**/main-bundle*": true,
+      "dist/": true,
+      "node_modules/": false,
+      "packages/": true,
+      "tsconfig.tsbuildinfo": true
+    }
+  }
+}

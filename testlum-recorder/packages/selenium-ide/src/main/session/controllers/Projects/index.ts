@@ -1,0 +1,239 @@
+import { ProjectShape } from '@seleniumhq/side-model'
+import {
+  project as defaultProject,
+  CoreSessionData,
+} from '@seleniumhq/side-api'
+import { promises as fs } from 'fs'
+import { Session } from 'main/types'
+import { randomUUID } from 'crypto'
+import RecentProjects from './Recent'
+import BaseController from '../Base'
+import { isAutomated, initRecorderConfig } from "main/util";
+import { session } from 'electron'
+
+export default class ProjectsController {
+  constructor(session: Session) {
+    this.session = session
+    this.recentProjects = new RecentProjects(session)
+    this.project = defaultProject
+  }
+  filepath?: string
+  loaded = false
+  recentProjects: RecentProjects
+  project: ProjectShape
+  session: Session
+
+  async executeHook(
+    hookName: keyof Pick<
+      BaseController,
+      'onProjectLoaded' | 'onProjectUnloaded'
+    >
+  ): Promise<void> {
+    const controllers = Object.values(this.session)
+      .filter((v) => v.isController)
+      .sort((a: BaseController, b: BaseController) => a.priority - b.priority)
+    for (let i = 0, ii = controllers.length; i !== ii; i++) {
+      await controllers[i][hookName]()
+    }
+  }
+
+  async onProjectLoaded(
+    project: ProjectShape,
+    filepath?: string
+  ): Promise<void> {
+    if (this.loaded) return
+    this.filepath = filepath
+    this.project = project
+    await session.defaultSession.clearStorageData({
+      storages: ['cookies', 'localstorage'],
+    })
+    await this.executeHook('onProjectLoaded')
+    this.loaded = true
+  }
+
+  async onProjectUnloaded(): Promise<boolean> {
+    if (!this.loaded) return true
+    const confirm = await this.doSaveChangesConfirm()
+    if (confirm) {
+      this.loaded = false
+      await this.executeHook('onProjectUnloaded')
+      delete this.filepath
+    }
+    process.env.JWT_TOKEN = '';
+    return confirm
+  }
+
+  async getActive(): Promise<ProjectShape> {
+    return this.project as ProjectShape
+  }
+
+  async fetchTests(): Promise<void> {
+    await initRecorderConfig(this.session)
+  }
+
+  async getRecent(): Promise<string[]> {
+    return this.recentProjects.get()
+  }
+
+  async new(): Promise<ProjectShape | null> {
+    if (this.loaded) {
+      const confirm = await this.onProjectUnloaded()
+      if (!confirm) {
+        return null
+      }
+    }
+    const testID = randomUUID()
+    const starterProject: ProjectShape = {
+      id: randomUUID(),
+      version: '3.0',
+      name: 'New Project',
+      url: '',
+      isAutoWaitEnabled: true,
+      autoWaitTime: '2',
+      isAssertionModeEnabled: false,
+      isCapturingElementScreenshotModeEnabled: false,
+      urls: [],
+      plugins: [],
+      suites: [
+        {
+          id: randomUUID(),
+          name: 'New Suite',
+          parallel: false,
+          persistSession: false,
+          tests: [testID],
+          timeout: 30000,
+        },
+      ],
+      tests: [],
+      snapshot: {
+        dependencies: {},
+        tests: [],
+        jest: {
+          extraGlobals: [],
+        },
+      },
+    }
+    await this.onProjectLoaded(starterProject)
+    return starterProject
+  }
+
+  async load(filepath: string): Promise<CoreSessionData | null> {
+    const fileExists = await fs
+      .stat(filepath)
+      .then(() => true)
+      .catch(() => false)
+    if (fileExists) {
+      const loadedProject = await this.load_v3(filepath)
+      if (loadedProject) {
+        if (this.loaded) {
+          const confirm = await this.onProjectUnloaded()
+          if (!confirm) {
+            return null
+          }
+        }
+        await this.onProjectLoaded(loadedProject, filepath)
+        return await this.session.state.get()
+      }
+      return null
+    } else {
+      this.doShowWarning()
+      this.recentProjects.remove(filepath)
+      return null
+    }
+  }
+
+  async save(filepath: string): Promise<boolean> {
+    return this.save_v3(filepath)
+  }
+
+  async select(useArgs = false): Promise<void> {
+    // When we're opened with a side file in the path
+    let argsFilepath = process.argv.find((arg) => arg.startsWith('--side-file=')) || ''
+    if (this.filepath) {
+      await this.load(this.filepath)
+    } else if (useArgs && argsFilepath) {
+      try {
+        await this.load(argsFilepath.replace('--side-file=', ''))
+      } catch (e) {
+        console.warn(`Unable to load file from args: ${argsFilepath}`)
+      }
+    } else {
+      await this.new()
+      await this.fetchTests()
+    }
+  }
+
+  async update(
+    _updates: Partial<Pick<ProjectShape, 'name' | 'url' | 'delay'>>
+  ): Promise<boolean> {
+    return true
+  }
+
+  async load_v3(filepath: string): Promise<ProjectShape | null> {
+    const fileContents = await fs.readFile(filepath, 'utf-8')
+    this.recentProjects.add(filepath)
+    let project: ProjectShape
+    try {
+      project = JSON.parse(fileContents)
+      project.plugins = project?.plugins?.filter(
+        (plugin) => typeof plugin === 'string'
+      ) ?? []
+      return project
+    } catch (e) {
+      console.log((e as Error).message)
+      return null
+    }
+  }
+
+  async showRecents(): Promise<null> {
+    const confirm = await this.onProjectUnloaded()
+    if (!confirm) {
+      return null
+    }
+    await this.session.system.shutdown()
+    if (this.session.system.isDown) {
+      await this.session.windows.open('splash')
+    }
+    return null
+  }
+
+  async save_v3(filepath: string): Promise<boolean> {
+    await fs.writeFile(filepath, JSON.stringify(this.project, undefined, 2))
+    this.recentProjects.add(filepath)
+    this.session.projects.filepath = filepath
+    return true
+  }
+
+  async doSaveChangesConfirm(): Promise<boolean> {
+    // if (await this.projectHasChanged()) {
+    //   const confirmationStatus = await this.session.dialogs.showMessageBox(
+    //     'Are you sure you want to exit the application?',
+    //     ['Cancel', 'Exit']
+    //   )
+    //   console.log('Confirmation Ststus: ' + confirmationStatus)
+    //   switch (confirmationStatus) {
+    //     case 0:
+    //       return false
+    //   }
+    // }
+    return true
+  }
+
+  async doShowWarning(): Promise<boolean> {
+    if (!isAutomated && (await this.projectHasChanged())) {
+      await this.session.dialogs.showMessageBox(
+        "The project you're trying to load is not found , Please create a new project",
+        ['Ok']
+      )
+    }
+    return true
+  }
+
+  async projectHasChanged(): Promise<boolean> {
+    if (!this.filepath) return true
+
+    const fileContents = await fs.readFile(this.filepath, 'utf-8')
+    const currentProject = JSON.stringify(this.project, undefined, 2)
+    return fileContents != currentProject
+  }
+}

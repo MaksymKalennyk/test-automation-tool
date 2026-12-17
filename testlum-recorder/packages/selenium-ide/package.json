@@ -1,0 +1,168 @@
+{
+  "name": "@testlum/recorder",
+  "version": "4.0.0-alpha.63",
+  "private": true,
+  "description": "Testlum Recorder",
+  "author": "Testlum <general@testlum.com>",
+  "homepage": "http://github.com/TestlumFramework/Testlum",
+  "license": "Apache-2.0",
+  "scripts": {
+    "clean": "rimraf build dist files node_modules tsconfig.tsbuildinfo",
+    "start": "electron build/main-bundle.js",
+    "build": "run-s build:webpack build:electron",
+    "build:electron": "CSC_IDENTITY_AUTO_DISCOVERY=false electron-builder -mwl --publish never",
+    "build:electron:linux": "CSC_IDENTITY_AUTO_DISCOVERY=false electron-builder -l --publish never",
+    "build:electron:mac": "CSC_IDENTITY_AUTO_DISCOVERY=false electron-builder -m --publish never",
+    "build:electron:windows": "electron-builder -w --publish never",
+    "build:electron:dir": "CSC_IDENTITY_AUTO_DISCOVERY=false electron-builder --dir",
+    "build:webpack": "webpack",
+    "install-app-deps": "electron-builder install-app-deps",
+    "watch": "webpack --watch"
+  },
+  "sideEffects": false,
+  "main": "build/main-bundle.js",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/TestlumFramework/Testlum.git"
+  },
+  "bugs": {
+    "url": "https://github.com/TestlumFramework/Testlum/issues"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "build": {
+    "appId": "Testlum Recorder",
+    "asarUnpack": [
+      "node_modules/electron-chromedriver/bin/chromedriver",
+      "node_modules/electron-chromedriver/bin/chromedriver.exe"
+    ],
+    "files": [
+      "**/build/**/*",
+      "**/packages/*/dist/**/*.js",
+      "!**/*.d.ts",
+      "!**/selenium-ide/dist/**/*"
+    ],
+    "directories": {
+      "buildResources": "resources"
+    },
+    "extraResources": [
+      {
+        "from": "resources/icon.ico",
+        "to": "icon.ico"
+      }
+    ],
+    "productName": "Testlum Recorder",
+    "mac": {
+      "target": {
+        "target": "default",
+        "arch": [
+          "arm64",
+          "x64"
+        ]
+      },
+      "category": "public.app-category.developer-tools",
+      "darkModeSupport": true
+    },
+    "dmg": {
+      "contents": [
+        {
+          "x": 130,
+          "y": 330
+        },
+        {
+          "x": 410,
+          "y": 330,
+          "type": "link",
+          "path": "/Applications"
+        }
+      ]
+    },
+    "win": {
+      "target": "nsis",
+      "icon": "icon.ico",
+      "appId": "Testlum Recorder"
+    },
+    "linux": {
+      "target": "AppImage"
+    },
+    "nodeVersion": "18.x",
+    "fileAssociations": [
+      {
+        "ext": "side",
+        "name": "Selenium IDE 3 project",
+        "role": "Editor"
+      },
+      {
+        "ext": "sideproj",
+        "name": "Selenium IDE project",
+        "role": "Editor"
+      }
+    ]
+  },
+  "installConfig": {
+    "hoistingLimits": "workspaces"
+  },
+  "dependencies": {
+    "@emotion/react": "^11.11.4",
+    "@emotion/styled": "^11.11.5",
+    "@fontsource/roboto": "^5.0.12",
+    "@mui/icons-material": "^5.15.15",
+    "@mui/material": "^5.15.15",
+    "@mui/x-tree-view": "^7.1.1",
+    "@seleniumhq/get-driver": "4.0.0-alpha.2",
+    "@seleniumhq/side-api": "4.0.0-alpha.38",
+    "@seleniumhq/side-model": "4.0.0-alpha.4",
+    "@seleniumhq/side-runtime": "4.0.0-alpha.31",
+    "dnd-core": "^16.0.1",
+    "electron-chromedriver": "^26.4.0",
+    "electron-log": "^4.4.8",
+    "electron-store": "^8.1.0",
+    "electron-unhandled": "^4.0.1",
+    "fast-xml-parser": "^5.3.3",
+    "fs-extra": "^11.1.1",
+    "html-to-image": "^1.11.13",
+    "lodash": "4.17.21",
+    "node-cron": "^3.0.3",
+    "node-fetch": "^3.3.2",
+    "react": "^18.2.0",
+    "react-dnd": "^16.0.1",
+    "react-dnd-html5-backend": "^16.0.1",
+    "react-dom": "^18.2.0",
+    "selenium-webdriver": "^4.15.0",
+    "sillyname": "^0.1.0",
+    "v8-compile-cache": "^2.3.0"
+  },
+  "devDependencies": {
+    "@medv/finder": "^1.1.1",
+    "@seleniumhq/browser-info": "^4.0.0-alpha.1",
+    "@types/copy-webpack-plugin": "8.0.1",
+    "@types/electron-devtools-installer": "^2.2.4",
+    "@types/fs-extra": "^11.0.1",
+    "@types/lodash": "^4.14.199",
+    "@types/node-cron": "^3.0.11",
+    "@types/react": "^18.2.15",
+    "@types/react-dom": "^18.2.7",
+    "@types/selenium-webdriver": "^4.1.21",
+    "@types/webpack-env": "^1.16.0",
+    "copy-webpack-plugin": "^10.2.4",
+    "css-loader": "^6.8.1",
+    "electron": "^26.4.0",
+    "electron-builder": "^24.6.4",
+    "electron-devtools-installer": "^3.2.0",
+    "fork-ts-checker-webpack-plugin": "^8.0.0",
+    "html-webpack-plugin": "^5.5.3",
+    "mini-css-extract-plugin": "^2.7.6",
+    "npm-run-all": "^4.1.5",
+    "run-script-os": "^1.1.6",
+    "scroll-into-view-if-needed": "^3.0.10",
+    "source-map-loader": "^4.0.1",
+    "source-map-support": "^0.5.21",
+    "style-loader": "^3.3.3",
+    "ts-loader": "^9.5.0",
+    "ts-node": "^10.9.1",
+    "typescript": "^5.2.2",
+    "webpack": "^5.89.0",
+    "webpack-cli": "^5.1.4"
+  }
+}
