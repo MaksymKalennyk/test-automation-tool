@@ -1,0 +1,40 @@
+# Multi-Stage build
+ARG JBR_TAG=jbr17env_x86_64
+ARG FILE_EXTENSION
+ARG IDE_VERSION
+
+# Build container
+FROM jetbrains/runtime:${JBR_TAG} as jbr-build
+
+ENV FILE_EXTENSION=${FILE_EXTENSION}
+ENV IDE_VERSION=${IDE_VERSION}
+ARG OS_VERSION
+
+WORKDIR /opt/app/
+COPY . .
+RUN ls -al /opt/app/out/idea-ce/artifacts
+
+RUN chmod +x /opt/app/copyInstallers.sh && /bin/sh /opt/app/copyInstallers.sh $OS_VERSION
+
+# Target container
+FROM amazon/aws-cli:latest
+
+ARG OS_VERSION
+ARG FILE_EXTENSION
+ARG IDE_VERSION
+ENV IDE_VERSION=${IDE_VERSION}
+ENV FILE_EXTENSION=${FILE_EXTENSION}
+
+WORKDIR /s3/
+
+COPY --from=jbr-build /opt/app/installers/intel /s3/installers/intel
+COPY --from=jbr-build /opt/app/installers/m /s3/installers/m
+
+# Verify that the files exist in the target directory
+RUN ls -la /s3/installers/intel
+RUN ls -la /s3/installers/m
+
+COPY entrypoint.sh /opt/app/entrypoint.sh
+RUN chmod +x /opt/app/entrypoint.sh
+
+ENTRYPOINT ["/opt/app/entrypoint.sh"]

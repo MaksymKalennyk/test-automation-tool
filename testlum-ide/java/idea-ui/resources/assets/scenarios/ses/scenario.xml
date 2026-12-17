@@ -1,0 +1,26 @@
+<scenario xmlns="http://www.knubisoft.com/testlum/testing/model/scenario"
+          xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+          xsi:schemaLocation="http://www.knubisoft.com/testlum/testing/model/scenario scenario.xsd">
+
+    <overview>
+        <description>Ses test connection</description>
+        <name>Ses</name>
+    </overview>
+
+    <settings>
+        <tags>ses</tags>
+    </settings>
+
+    <ses alias="DEFAULT"
+         comment="Check Ses connection">
+        <destination>testlum.test.acc@gmail.com</destination>
+        <source>testlum@gmail.com</source>
+        <message>
+            <body>
+                <html>Amazon SES test</html>
+                <text>Hello World</text>
+            </body>
+            <subject>TITLE</subject>
+        </message>
+    </ses>
+</scenario>

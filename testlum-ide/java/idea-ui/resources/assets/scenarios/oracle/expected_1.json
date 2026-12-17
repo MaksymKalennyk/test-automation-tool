@@ -1,0 +1,6 @@
+[ {
+  "query" : "SELECT 1 FROM DUAL",
+  "content" : [ {
+    "1" : 1
+  } ]
+} ]

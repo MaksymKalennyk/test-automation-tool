@@ -1,0 +1,19 @@
+<scenario xmlns="http://www.knubisoft.com/testlum/testing/model/scenario"
+          xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+          xsi:schemaLocation="http://www.knubisoft.com/testlum/testing/model/scenario scenario.xsd">
+
+    <overview>
+        <description>Dynamo test</description>
+        <name>Dynamo</name>
+    </overview>
+
+    <settings>
+        <tags>dynamo</tags>
+    </settings>
+    
+    <dynamo alias="DEFAULT"
+            comment="Check database connection"
+            file="expected_1.json">
+        <query>SELECT * FROM "testlum"</query>
+    </dynamo>
+</scenario>

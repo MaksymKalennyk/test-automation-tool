@@ -1,0 +1,17 @@
+<page xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+      xmlns="http://www.knubisoft.com/testlum/testing/model/pages"
+      xsi:schemaLocation="http://www.knubisoft.com/testlum/testing/model/pages pages.xsd">
+
+  <details>
+    <name></name>
+    <url></url>
+    <description></description>
+  </details>
+
+  <locators>
+    <locator locatorId="">
+      <xpath></xpath>
+    </locator>
+  </locators>
+
+</page>

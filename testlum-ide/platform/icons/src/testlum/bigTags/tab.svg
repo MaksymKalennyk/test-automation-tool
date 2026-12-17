@@ -1,0 +1,9 @@
+<!-- Copyright 2000-2025 JetBrains s.r.o. and contributors. Use of this source code is governed by the Apache 2.0 license. -->
+<svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M22 5.5V11.5" stroke="#fd8300"/>
+<path d="M21.5 8.5L17.5 11.5V8.5V5.5L21.5 8.5Z" fill="#fd8300"/>
+<path d="M1.5 8.5H21.5M21.5 8.5L17.5 11.5V5.5L21.5 8.5Z" stroke="#fd8300"/>
+<path d="M2 12.5V18.5" stroke="#fd8300"/>
+<path d="M2.5 15.5L6.5 18.5V15.5V12.5L2.5 15.5Z" fill="#fd8300"/>
+<path d="M22.5 15.5H2.5M2.5 15.5L6.5 18.5V12.5L2.5 15.5Z" stroke="#fd8300"/>
+</svg>

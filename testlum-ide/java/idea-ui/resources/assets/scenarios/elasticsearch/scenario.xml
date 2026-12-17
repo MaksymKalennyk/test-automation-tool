@@ -1,0 +1,20 @@
+<scenario xmlns="http://www.knubisoft.com/testlum/testing/model/scenario"
+          xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+          xsi:schemaLocation="http://www.knubisoft.com/testlum/testing/model/scenario scenario.xsd">
+
+    <overview>
+        <description>Elasticsearch test</description>
+        <name>Elasticsearch</name>
+    </overview>
+
+    <settings>
+        <tags>elasticsearch</tags>
+    </settings>
+
+    <elasticsearch alias="DEFAULT"
+                   comment="Negative test: Check 404 on wrong endpoint">
+        <get endpoint="/non_existent_endpoint">
+            <response code="404"/>
+        </get>
+    </elasticsearch>
+</scenario>

@@ -1,0 +1,4 @@
+[ {
+  "query" : "{\"command\":\"ECHO\",\"arg\":[\"1\"]}",
+  "content" : "1"
+} ]

@@ -1,0 +1,20 @@
+<scenario xmlns="http://www.knubisoft.com/testlum/testing/model/scenario"
+          xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+          xsi:schemaLocation="http://www.knubisoft.com/testlum/testing/model/scenario scenario.xsd">
+    <overview>
+        <description>Graphql test</description>
+        <name>Graphql</name>
+    </overview>
+
+    <settings>
+        <tags>graphql</tags>
+    </settings>
+
+    <graphql alias="DEFAULT"
+             comment="Simple negative check: Endpoint not found">
+        <get endpoint="/non_existent_path_123">
+            <response code="404" file="expected_1.json"/>
+            <param data="existent_path" name="non"/>
+        </get>
+    </graphql>
+</scenario>

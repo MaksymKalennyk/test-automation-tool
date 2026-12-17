@@ -1,0 +1,34 @@
+{
+  "name": "Testlum",
+  "fixed": false,
+  "ui": [
+    {
+      "key": "XmlPreviewTree.primaryColor",
+      "description": "Color which is used in XmlPreviewTree as a primary color to highlight selected node"
+    },
+    {
+      "key": "XmlPreviewTree.successStep",
+      "description": "When scenario step executed successfully"
+    },
+    {
+      "key": "XmlPreviewTree.skippedStep",
+      "description": "When scenario step was skipped due to condition"
+    },
+    {
+      "key": "XmlPreviewTree.failureStep",
+      "description": "When scenario step was failed due to error"
+    },
+    {
+      "key": "Testlum.inactiveColor",
+      "description": "For texts which are secondary (e.g. comments on nodes in XmlPreviewTree)"
+    },
+    {
+      "key": "Testlum.border",
+      "description": "Border for different tree elements (e.g. nodes of XmlPreviewTree, Starred Commands)"
+    },
+    {
+      "key": "Testlum.secondaryBackgroundColor",
+      "description": "Background to group sections in Attributes Panel"
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+<scenario xmlns="http://www.knubisoft.com/testlum/testing/model/scenario"
+          xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+          xsi:schemaLocation="http://www.knubisoft.com/testlum/testing/model/scenario scenario.xsd">
+    <overview>
+        <description>API test connection</description>
+        <name>API</name>
+    </overview>
+
+    <settings>
+        <tags>http</tags>
+    </settings>
+
+    <http alias="DEFAULT"
+          comment="Check 404 on non-existent page">
+        <get endpoint="/this-page-does-not-exist">
+            <response code="404"/>
+        </get>
+    </http>
+</scenario>

@@ -1,0 +1,6 @@
+<!-- Copyright 2000-2025 JetBrains s.r.o. and contributors. Use of this source code is governed by the Apache 2.0 license. -->
+<svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+<circle cx="12" cy="12" r="11.25" stroke="#fd8300" stroke-width="1.5"/>
+<path d="M5.5 10H18.5" stroke="#fd8300" stroke-width="1.5" stroke-linecap="round"/>
+<path d="M5.5 14H18.5" stroke="#fd8300" stroke-width="1.5" stroke-linecap="round"/>
+</svg>

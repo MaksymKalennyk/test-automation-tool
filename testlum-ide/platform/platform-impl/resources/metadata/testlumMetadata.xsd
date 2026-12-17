@@ -1,0 +1,131 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema">
+
+  <xs:element name="project">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element ref="component" minOccurs="0" maxOccurs="unbounded"/>
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+
+  <xs:element name="component">
+    <xs:complexType>
+      <xs:choice>
+      <xs:sequence>
+        <xs:element ref="CsvData" minOccurs="0" maxOccurs="unbounded"/>
+      </xs:sequence>
+      <xs:sequence>
+        <xs:element ref="CapabilityNode" minOccurs="0" maxOccurs="unbounded"/>
+      </xs:sequence>
+      </xs:choice>
+      <xs:attribute name="name" type="xs:string" use="required"/>
+    </xs:complexType>
+  </xs:element>
+
+  <xs:element name="CsvData">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element ref="file"/>
+        <xs:element ref="data"/>
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+
+  <xs:element name="file">
+    <xs:complexType>
+      <xs:attribute name="path" type="xs:string" use="required"/>
+    </xs:complexType>
+  </xs:element>
+
+  <xs:element name="data">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element ref="column" minOccurs="0" maxOccurs="unbounded"/>
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+
+  <xs:element name="column">
+    <xs:complexType>
+      <!--<xs:attribute name="enabled" type="xs:string" use="required"/>-->
+      <xs:attribute name="index" type="xs:nonNegativeInteger" use="required"/>
+      <xs:attribute name="name" type="xs:string" use="required"/>
+      <xs:attribute name="generationType" type="GenerationTypeEnum" use="required"/>
+      <xs:attribute name="firstBoundValue" type="xs:string" use="optional"/>
+      <xs:attribute name="secondBoundValue" type="xs:string" use="optional"/>
+      <xs:attribute name="locale" type="xs:string" use="optional"/>
+    </xs:complexType>
+  </xs:element>
+
+  <xs:simpleType name="GenerationTypeEnum">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="First name"/>
+      <xs:enumeration value="Last name"/>
+      <xs:enumeration value="Full name"/>
+      <xs:enumeration value="Username"/>
+      <xs:enumeration value="Password"/>
+      <xs:enumeration value="Email"/>
+      <xs:enumeration value="Invalid email"/>
+      <xs:enumeration value="Phone number"/>
+      <xs:enumeration value="Invalid phone number"/>
+      <xs:enumeration value="State"/>
+      <xs:enumeration value="City"/>
+      <xs:enumeration value="Street"/>
+      <xs:enumeration value="Full address"/>
+      <xs:enumeration value="Date between"/>
+      <xs:enumeration value="Future date"/>
+      <xs:enumeration value="Past date"/>
+      <xs:enumeration value="Birthday"/>
+      <xs:enumeration value="Birthday on age"/>
+      <xs:enumeration value="Boolean"/>
+      <xs:enumeration value="Valid ID"/>
+      <xs:enumeration value="Invalid ID"/>
+      <xs:enumeration value="Single word"/>
+      <xs:enumeration value="Words"/>
+      <xs:enumeration value="Single paragraph"/>
+      <xs:enumeration value="Paragraphs"/>
+      <xs:enumeration value="Single character"/>
+      <xs:enumeration value="Characters"/>
+      <xs:enumeration value="Characters amount"/>
+      <xs:enumeration value="Characters between"/>
+      <xs:enumeration value="String"/>
+      <xs:enumeration value="String with letters amount"/>
+      <xs:enumeration value="Digit"/>
+      <xs:enumeration value="Amount of digits"/>
+      <xs:enumeration value="Number"/>
+      <xs:enumeration value="Number between"/>
+      <xs:enumeration value="Double between"/>
+      <xs:enumeration value="Constant"/>
+      <xs:enumeration value="Regex"/>
+      <xs:enumeration value="Letters"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:element name="CapabilityNode">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element ref="capabilities" minOccurs="0"/>
+      </xs:sequence>
+      <xs:attribute name="filePath" type="xs:string" use="required"/>
+      <xs:attribute name="order" type="xs:nonNegativeInteger" use="required"/>
+      <xs:attribute name="type" type="xs:string" use="required"/>
+    </xs:complexType>
+  </xs:element>
+
+  <xs:element name="capabilities">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element ref="capability" minOccurs="0" maxOccurs="unbounded"/>
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+
+  <xs:element name="capability">
+    <xs:complexType>
+      <xs:attribute name="name" type="xs:string" use="required"/>
+      <xs:attribute name="value" type="xs:string" use="required"/>
+    </xs:complexType>
+  </xs:element>
+
+</xs:schema>

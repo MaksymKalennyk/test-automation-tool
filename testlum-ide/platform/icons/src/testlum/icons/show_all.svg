@@ -1,0 +1,9 @@
+<!-- Copyright 2000-2025 JetBrains s.r.o. and contributors. Use of this source code is governed by the Apache 2.0 license. -->
+<svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect x="10.2363" y="3.75195" width="3.7087" height="3.7087" stroke="#FD8300"/>
+  <rect x="10.2363" y="16.0669" width="3.7087" height="3.7087" stroke="#FD8300"/>
+  <rect x="19.2915" y="16.0669" width="3.7087" height="3.7087" stroke="#FD8300"/>
+  <rect x="1" y="16.0669" width="3.7087" height="3.7087" stroke="#FD8300"/>
+  <line x1="12.228" y1="7.59766" x2="12.228" y2="16.1095" stroke="#FD8300"/>
+  <path d="M21.146 16.0205V11.4024L2.85451 11.4024V16.0205" stroke="#FD8300"/>
+</svg>

@@ -1,0 +1,12 @@
+<!-- Copyright 2000-2025 JetBrains s.r.o. and contributors. Use of this source code is governed by the Apache 2.0 license. -->
+<svg width="16" height="16" viewBox="0 0 30 30" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <path d="M25 9V21M25 21L29 16M25 21L21 16" stroke="#FD8300" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <g clip-path="url(#clip0_1859_635)">
+    <path d="M13.5246 18.313H15.7605V12.9482L13.2433 10.431L11.6613 12.013L13.5246 13.8763V18.313ZM15.7676 19.438H12.5121H7.9699L6.11365 17.5748L6.90115 16.7873L8.44099 18.3271H11.6051L8.48318 15.2052L9.27771 14.4107L12.3996 17.5326V14.3685L10.8668 12.8357L11.6543 12.0482L7.78005 8.15991H3.96208H-0.00354004L2.22537 10.3888V10.3958H2.23943H6.85193L8.48318 12.0271L6.09255 14.4177L4.4613 12.7865V11.5208H2.22537V13.7146L6.09255 17.5818L4.51755 19.1568L7.03474 21.674H10.8527H17.9965L15.7676 19.438Z" fill="white"/>
+  </g>
+  <defs>
+    <clipPath id="clip0_1859_635">
+      <rect width="18" height="18" fill="white" transform="translate(0 6)"/>
+    </clipPath>
+  </defs>
+</svg>

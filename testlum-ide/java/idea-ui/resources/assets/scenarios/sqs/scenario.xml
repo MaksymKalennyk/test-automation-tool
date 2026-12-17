@@ -1,0 +1,22 @@
+<scenario xmlns="http://www.knubisoft.com/testlum/testing/model/scenario"
+          xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+          xsi:schemaLocation="http://www.knubisoft.com/testlum/testing/model/scenario scenario.xsd">
+
+    <overview>
+        <description>Sqs test connection</description>
+        <name>SQS</name>
+    </overview>
+
+    <settings>
+        <tags>sqs</tags>
+    </settings>
+
+    <sqs alias="DEFAULT"
+         comment="Check SQS connection: Send">
+
+        <send queue="health-check">
+            <file>body_2.json</file>
+        </send>
+
+    </sqs>
+</scenario>
