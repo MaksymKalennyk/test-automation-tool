@@ -1,0 +1,38 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "include": ["src/**/*"],
+  "compilerOptions": {
+    "jsx": "react",
+    "paths": {
+      "api/*": ["./src/api/*"],
+      "browser/*": ["./src/browser/*"],
+      "main/*": ["./src/main/*"]
+    },
+    "outDir": "build",
+    "rootDir": "src",
+    "types": ["electron", "webpack-env"]
+  },
+  "references": [
+    {
+      "path": "../browser-info"
+    },
+    {
+      "path": "../code-export-csharp-commons"
+    },
+    {
+      "path": "../get-driver"
+    },
+    {
+      "path": "../side-api"
+    },
+    {
+      "path": "../side-commons"
+    },
+    {
+      "path": "../side-model"
+    },
+    {
+      "path": "../side-runtime"
+    }
+  ]
+}

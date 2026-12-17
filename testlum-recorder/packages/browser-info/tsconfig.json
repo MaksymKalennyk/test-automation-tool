@@ -1,0 +1,14 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "baseUrl": "./src",
+    "rootDir": "src",
+    "outDir": "dist",
+    "forceConsistentCasingInFileNames": true
+  },
+   "include": ["src/**/*.ts"],
+   "exclude": [
+     "**/__mocks__",
+     "**/__tests__"
+   ]
+}
